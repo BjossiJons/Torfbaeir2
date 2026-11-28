@@ -1,7 +1,7 @@
 /*
   Kort af torfbæjum á landsbyggðinni.
 
-  Les gögn úr window.BAEIR (skrárnar data/baeir*.js). Sjá data/LEIDBEININGAR.md.
+  Les gögn úr js/baeir-gogn.js (sem les data/baeir*.js). Sjá data/LEIDBEININGAR.md.
   Þarf: js/vendor/leaflet og js/vendor/markercluster.
   Allur texti úr gögnunum er settur inn með textContent, svo gæsalappir
   eða sérstafir í texta geta ekki brotið síðuna.
@@ -10,7 +10,6 @@
   "use strict";
 
   var CONFIG = {
-    imageRoot: "Myndir/Baeir/",
     center: [64.95, -18.6],
     zoom: 6,
     bounds: [[62.3, -26.5], [67.7, -10.5]],
@@ -43,68 +42,17 @@
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var narrow = window.matchMedia("(max-width: 820px)");
 
-  /* ---------- hjálparföll ---------- */
+  /* ---------- gögn og hjálparföll (sameiginleg með stafrófsyfirlitinu, sjá baeir-gogn.js) ---------- */
 
   function $(id) { return document.getElementById(id); }
 
-  function el(tag, props, kids) {
-    var n = document.createElement(tag);
-    Object.keys(props || {}).forEach(function (k) {
-      var v = props[k];
-      if (v === null || v === undefined || v === false) { return; }
-      if (k === "text") { n.textContent = v; }
-      else if (k === "class") { n.className = v; }
-      else if (k.slice(0, 2) === "on") { n.addEventListener(k.slice(2), v); }
-      else { n.setAttribute(k, v); }
-    });
-    (kids || []).forEach(function (c) {
-      if (c) { n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }
-    });
-    return n;
+  var G = window.BaeirGogn;
+  if (!G) {
+    $("map").appendChild(document.createTextNode("Ekki tókst að hlaða gögnunum (js/baeir-gogn.js)."));
+    return;
   }
-
-  // Leit sem þolir íslenska stafi: „thingholt“ finnur „Þingholt“, „abaer“ finnur „Ábær“.
-  function fold(s) {
-    return String(s).toLowerCase()
-      .replace(/þ/g, "th").replace(/ð/g, "d").replace(/æ/g, "ae").replace(/ö/g, "o")
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  }
-
-  function countText(n) {
-    // 1 bær, 2 bæir, 11 bæir, 21 bær ...
-    return n + ((n % 10 === 1 && n % 100 !== 11) ? " bær" : " bæir");
-  }
-
-  /* ---------- gögn ---------- */
-
-  var farms = [];
-  var byId = {};
-  (Array.isArray(window.BAEIR) ? window.BAEIR : []).forEach(function (f, i) {
-    var ok = f && typeof f.id === "string" && typeof f.nafn === "string" &&
-      typeof f.lat === "number" && isFinite(f.lat) && typeof f.lng === "number" && isFinite(f.lng);
-    if (!ok) { console.warn("Bær sleppt (vantar id, nafn eða hnit): færsla " + (i + 1), f); return; }
-    if (byId[f.id]) { console.warn("Auðkennið „" + f.id + "“ er notað tvisvar – seinni færslu sleppt"); return; }
-    var item = {
-      id: f.id, nafn: f.nafn, lat: f.lat, lng: f.lng,
-      stadsetning: f.stadsetning || "", lysing: f.lysing || "", sida: f.sida || "",
-      myndir: []
-    };
-    (Array.isArray(f.myndir) ? f.myndir : []).forEach(function (m) {
-      if (!m || typeof m.src !== "string") { return; }
-      item.myndir.push({
-        url: CONFIG.imageRoot + encodeURIComponent(f.id) + "/" + encodeURIComponent(m.src),
-        texti: m.texti || "",
-        heimild: m.heimild || ""
-      });
-    });
-    item.leit = fold([item.nafn, item.stadsetning].join(" "));
-    farms.push(item);
-    byId[item.id] = item;
-  });
-  var collator = new Intl.Collator("is");
-  farms.sort(function (a, b) { return collator.compare(a.nafn, b.nafn); });
-
-  function placeOf(f) { return f.stadsetning; }
+  var el = G.el, fold = G.fold, countText = G.countText, collator = G.collator, placeOf = G.placeOf;
+  var farms = G.farms, byId = G.byId;
 
   /* ---------- síður og kort ---------- */
 

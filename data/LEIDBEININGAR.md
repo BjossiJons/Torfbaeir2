@@ -6,7 +6,9 @@
 |---|---|
 | Listi yfir alla bæi (ein færsla á bæ) | `data/baeir.js` |
 | Myndir hvers bæjar | `Myndir/Baeir/<id>/` – t.d. `Myndir/Baeir/keldur/keldur-1.jpg` |
-| Kortið sjálft | `LandidBujardir.html` (+ `css/landsbyggd.css`, `js/landsbyggd.js`) |
+| Kortið | `LandidBujardir.html` (+ `css/landsbyggd.css`, `js/landsbyggd.js`) |
+| Stafrófsyfirlit | `LandidYfirlit.html` (+ `css/landid-yfirlit.css`, `js/landid-yfirlit.js`) |
+| Sameiginlegur gagnalestur (kortið og yfirlitið lesa sömu gögn í gegnum hann) | `js/baeir-gogn.js` |
 | Athugun á gögnunum | `tools/athuga-gogn.py` |
 
 Gagnaskráin er `.js` skrá (ekki `.json`) til þess að kortið virki líka þegar þú opnar
@@ -32,7 +34,8 @@ Tugabrot eru skrifuð með punkti (65.6038), ekki kommu.
 **4. Bættu færslu við `data/baeir.js`.** Afritaðu sniðmátið hér að neðan, límdu það á undan síðustu línunni `]);`
 og fylltu út. Komma á að vera á milli færslna (og á milli mynda), en **ekki** á eftir þeirri síðustu.
 
-**5. Opnaðu `LandidBujardir.html` með tvísmelli** og athugaðu að bærinn birtist.
+**5. Opnaðu `LandidBujardir.html` með tvísmelli** og athugaðu að bærinn birtist á kortinu.
+Hann birtist sjálfkrafa líka í stafrófsyfirlitinu (`LandidYfirlit.html`). Þú þarft ekki að gera neitt fleira.
 
 ## Sniðmát
 
@@ -87,6 +90,10 @@ Annars máttu bara láta Claude athuga skrána.
 
 Ráð í VS Code: `Shift+Alt+F` lagar inndrátt.
 
+## Stafrófsyfirlitið
+
+`LandidYfirlit.html` les sömu gagnaskrá og kortið og raðar bæjunum í íslenska stafrófsröð (A, Á, B, D, Ð, E, É ... Þ, Æ, Ö), með staðsetningu undir nafni. Efst er leit (finnur líka á staðsetningu og þolir að skrifað sé án íslenskra stafa) og stafavísir sem stekkur á staf. Smellur á bæ opnar kortið með bænum opnum. Valrofinn „Kort / Stafrófsyfirlit“ efst á báðum síðum skiptir á milli.
+
 ## Kortagerð
 
 Í stikunni fyrir ofan kortið er val á milli **Götukorts** (Esri) og **Landslags** (OpenTopoMap). Heimildalínan undir kortinu breytist með valinu.
@@ -99,4 +106,4 @@ Ekki nota `tile.openstreetmap.org` (hann lokar á síður sem eru opnaðar með 
 
 Skráin ræður við mörghundruð bæi (400 bæir hlaðast á innan við sekúndu). Ef hún verður óþægileg í meðförum
 má skipta henni í fleiri skrár, t.d. `data/baeir-sudurland.js`, `data/baeir-austurland.js` o.s.frv.
-Hver skrá hefur sömu umbúðir. Þá þarf aðeins að bæta `<script src="data/baeir-....js"></script>` í `LandidBujardir.html`.
+Hver skrá hefur sömu umbúðir. Þá þarf aðeins að bæta `<script src="data/baeir-....js"></script>` bæði í `LandidBujardir.html` og `LandidYfirlit.html` (á undan línunni með `js/baeir-gogn.js`).

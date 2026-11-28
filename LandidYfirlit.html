@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="is">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Yfirlit í stafrófsröð yfir gamla torfbæi á landsbyggðinni."
+    />
+    <meta name="author" content="Björn Jónsson" />
+
+    <title>Landsbyggðin – yfirlit | Torfbæir á Íslandi</title>
+
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/overview.css" />
+    <link rel="stylesheet" href="css/landid-yfirlit.css" />
+  </head>
+
+  <body class="overview-page yfirlit-page">
+    <header class="topbar">
+      <nav class="nav" aria-label="Aðalvalmynd">
+        <a href="index.html" class="brand">Torfbæir á Íslandi</a>
+
+        <div class="menu">
+          <a href="RvkTomthus.html">Reykjavík</a>
+          <a href="RvkBujardir.html">Höfuðborgarsvæðið</a>
+          <a href="LandidBujardir.html" class="active" aria-current="page">Landsbyggðin</a>
+          <a href="Borgarkort.html">Kort</a>
+          <a href="um-vefinn.html">Um vefinn</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Torfbæir á landsbyggðinni</h1>
+        <p>
+          Veldu bæjarheiti hér fyrir neðan til að sjá bæinn á kortinu með
+          ljósmyndum og texta.
+        </p>
+      </div>
+    </section>
+
+    <main>
+      <nav class="view-switch" aria-label="Sýn">
+        <a href="LandidBujardir.html">Kort</a>
+        <a href="LandidYfirlit.html" aria-current="page">Stafrófsyfirlit</a>
+      </nav>
+
+      <div class="list-tools">
+        <div class="list-search">
+          <label class="sr-only" for="search">Leita í listanum</label>
+          <input id="search" type="search" placeholder="Leita að bæ eða stað" autocomplete="off" />
+        </div>
+        <p id="count" class="list-count" aria-live="polite"></p>
+      </div>
+
+      <nav id="letter-index" class="letter-index" aria-label="Stafir"></nav>
+
+      <div id="alphabet" class="alphabet"></div>
+
+      <p id="empty" class="list-empty" hidden>Enginn bær fannst.</p>
+
+      <noscript>
+        <p class="list-empty">Listinn þarf JavaScript til að birtast.</p>
+      </noscript>
+    </main>
+
+    <footer>Torfbæir á Íslandi — Björn Jónsson</footer>
+
+    <script src="data/baeir.js"></script>
+    <script src="js/baeir-gogn.js"></script>
+    <script src="js/landid-yfirlit.js"></script>
+  </body>
+</html>
