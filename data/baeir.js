@@ -45,7 +45,7 @@ window.BAEIR = (window.BAEIR || []).concat([
     lat: 65.1818,
     lng: -18.5324,
     lysing:
-      "Laufás Í Grýtubakkahreppi við Eyjafjörð er stór og vel þekktur torfbær sem stendur enn í dag",
+      "Laufás í Grýtubakkahreppi við Eyjafjörð er stór og vel þekktur torfbær sem stendur enn í dag",
     myndir: [{ src: "laufas-1.jpg", texti: "Torfbærinn Laufás í Eyjafirði" }],
   },
   {
@@ -73,6 +73,7 @@ window.BAEIR = (window.BAEIR || []).concat([
       "Aðalból er innsti bær í Hrafnkelsdal, í gamla Jökuldalshreppi, nú í sveitarfélaginu Múlaþingi. Samkvæmt Hrafnkels sögu Freysgoða reisti Hrafnkell Hallfreðarson bæ að Aðalbóli á 10. öld",
     myndir: [{ src: "adalbol-1.jpg", texti: "Aðalból í Hrafnkelsdal, ártal óvíst" }],
   },
+  {
   id: "alfholl",
     nafn: "Álfhóll",
     stadsetning: "Húnavatnssýsla",
@@ -80,6 +81,6 @@ window.BAEIR = (window.BAEIR || []).concat([
     lng: -15.571187,
     lysing:
       "Álfhóll er gömul bújörð í fyrrum Skagahreppi í Austur-Húnavatnssýslu. Samkvæmt Jarðabók Árna Magnússonar og Páls Vídalíns frá 1708 var Álfhóll upphaflega hjáleiga frá Hofi",
-    myndir: [{ src: "alfholl-1.jpg", texti: "Tóftir gamla Álfhóls bæjarins"}],
+    myndir: [{ src: "Alfholl-1.jpg", texti: "Tóftir gamla Álfhóls bæjarins"}],
   },
 ]);
