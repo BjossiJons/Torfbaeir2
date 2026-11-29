@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Athugar gagnaskrárnar data/baeir*.js og myndirnar í Myndir/Baeir/.
+Gagnaskráin má vera í JSON-sniði eða JavaScript-sniði (lyklar með eða án gæsalappa, aukakommur leyfðar).
 
 Keyrsla (úr verkefnismöppunni):   python tools/athuga-gogn.py
 
@@ -44,6 +45,68 @@ def warn(msg):
     warnings.append(msg)
 
 
+def js_to_json(src):
+    """Breytir JS-hlutsniði (lyklar án gæsalappa, aukakommur, athugasemdir, ' í stað ") í JSON.
+    Línuskil haldast óbreytt svo villuskilaboð vísi á réttar línur.
+    VS Code og Prettier snyrta skrána oft á þennan hátt, og vafrinn skilur það sniðið alveg eins."""
+    out, i, n = [], 0, len(src)
+
+    def skip_ws(j):
+        while j < n:
+            if src[j].isspace():
+                j += 1
+            elif src.startswith("//", j):
+                while j < n and src[j] != "\n":
+                    j += 1
+            elif src.startswith("/*", j):
+                k = src.find("*/", j + 2)
+                j = n if k == -1 else k + 2
+            else:
+                break
+        return j
+
+    while i < n:
+        c = src[i]
+        if c in "\"'":
+            q, j, buf = c, i + 1, []
+            while j < n and src[j] != q:
+                if src[j] == "\\" and j + 1 < n:
+                    buf.append(src[j:j + 2])
+                    j += 2
+                else:
+                    buf.append(src[j])
+                    j += 1
+            raw = "".join(buf)
+            if q == "'":
+                raw = raw.replace("\\'", "'").replace('"', '\\"')
+            out.append('"' + raw + '"')
+            i = j + 1
+        elif src.startswith("//", i):
+            while i < n and src[i] != "\n":
+                i += 1
+        elif src.startswith("/*", i):
+            k = src.find("*/", i + 2)
+            k = n if k == -1 else k + 2
+            out.append("\n" * src.count("\n", i, k))
+            i = k
+        elif c.isalpha() or c in "_$":
+            j = i
+            while j < n and (src[j].isalnum() or src[j] in "_$"):
+                j += 1
+            word, k = src[i:j], skip_ws(j)
+            out.append('"' + word + '"' if k < n and src[k] == ":" else word)
+            i = j
+        elif c == ",":
+            k = skip_ws(i + 1)
+            if not (k < n and src[k] in "]}"):
+                out.append(",")
+            i += 1
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
 WRAP_RX = re.compile(r"window\.BAEIR\s*=\s*\(\s*window\.BAEIR\s*\|\|\s*\[\]\s*\)\s*\.concat\(\s*(\[.*\])\s*\)\s*;?\s*$", re.S)
 
 
@@ -61,7 +124,7 @@ def load_file(path):
     body = m.group(1)
     first_line = clean.count("\n", 0, m.start(1))
     try:
-        return json.loads(body)
+        return json.loads(js_to_json(body))
     except json.JSONDecodeError as e:
         lineno = e.lineno + first_line
         lines = text.split("\n")
@@ -70,8 +133,8 @@ def load_file(path):
             print(f"  {n:5d} | {lines[n-1]}")
         print(f"        | {' ' * (e.colno - 1)}^ hér")
         print("Villan bendir oft á línuna EFTIR þar sem kommu vantar – skoðaðu enda línunnar á undan.")
-        print("Algengast: komma vantar milli færslna, aukakomma á eftir síðustu færslu eða síðasta myndinni,")
-        print("eða gæsalappir (\") inni í texta. Notaðu frekar „svona“ gæsalappir í texta.")
+        print("Algengast: komma vantar milli færslna eða mynda, eða gæsalappir (\") inni í texta.")
+        print("Notaðu frekar „svona“ gæsalappir í texta.")
         sys.exit(1)
 
 

@@ -17,24 +17,46 @@
     maxSuggestions: 8
   };
   /*
-    Kortaveitur: Götukort (Esri) og Landslag (OpenTopoMap). Valið í stikunni breytir um kortagerð.
-    Hægt er að opna kortið með ?kort=esri eða ?kort=topo aftan við slóðina.
+    Kortagerðir (Esri og OpenTopoMap). Valið í stikunni breytir um kortagerð.
+    Hægt er að opna kortið með ?kort=esri, ?kort=landakort, ?kort=ljost, ?kort=topo eða ?kort=loftmynd aftan við slóðina.
     OpenStreetMap-flísar (tile.openstreetmap.org) eru ekki notaðar: þær loka á síður sem eru opnaðar með tvísmelli (403).
     CARTO er ekki notað því það krefst API-lykils.
     Heimildartextinn er skrifaður í upprunalegri mynd því leyfisskilmálar krefjast hans.
   */
+  /*
+    Hver kortagerð er listi af flísalögum (layers) sem raðast hvert ofan á annað.
+    Til að bæta við kortagerð: nýr liður hér, með nafni (birtist í valinu), flísaslóð og heimildartexta.
+    Ath.: tone: false slekkur á hlýja litatóninum (sjá .leaflet-tile-pane í css/landsbyggd.css), t.d. fyrir loftmyndir.
+  */
   var PROVIDERS = {
     esri: {
       name: "Götukort",
-      url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-      options: { maxZoom: 19 },
+      layers: [{ url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", options: { maxZoom: 19 } }],
       credit: "Tiles © Esri — Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012"
+    },
+    landakort: {
+      name: "Landakort",
+      layers: [{ url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", options: { maxZoom: 19 } }],
+      credit: "Tiles © Esri — Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community"
+    },
+    ljost: {
+      name: "Ljóst kort",
+      layers: [
+        { url: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", options: { maxNativeZoom: 16, maxZoom: 18 } },
+        { url: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", options: { maxNativeZoom: 16, maxZoom: 18 } }
+      ],
+      credit: "Tiles © Esri — Esri, DeLorme, NAVTEQ"
     },
     topo: {
       name: "Landslag",
-      url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
-      options: { subdomains: "abc", maxNativeZoom: 17, maxZoom: 18 },
+      layers: [{ url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", options: { subdomains: "abc", maxNativeZoom: 17, maxZoom: 18 } }],
       credit: 'Gögn: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-þátttakendur, SRTM | Kort: © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
+    },
+    loftmynd: {
+      name: "Loftmynd",
+      tone: false,
+      layers: [{ url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", options: { maxZoom: 19 } }],
+      credit: "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
     }
   };
   var DEFAULT_PROVIDER = "esri";
@@ -80,7 +102,10 @@
   function setBasemap(key) {
     var p = PROVIDERS[key] || PROVIDERS[DEFAULT_PROVIDER];
     if (baseLayer) { map.removeLayer(baseLayer); }
-    baseLayer = L.tileLayer(p.url, Object.assign({ maxZoom: 18 }, p.options)).addTo(map);
+    baseLayer = L.layerGroup(p.layers.map(function (l) {
+      return L.tileLayer(l.url, Object.assign({ maxZoom: 18 }, l.options));
+    })).addTo(map);
+    stageEl.classList.toggle("no-tone", p.tone === false);
     creditEl.innerHTML = "Kort: " + p.credit; // fastir strengir úr þessari skrá, aldrei gögn frá notanda
     basemapEl.value = PROVIDERS[key] ? key : DEFAULT_PROVIDER;
   }

@@ -16,6 +16,8 @@ Gagnaskráin er `.js` skrá (ekki `.json`) til þess að kortið virki líka þe
 Innihaldið er listi af færslum. Ekki breyta fyrstu línunum (sem byrja á `//` og `window.`)
 eða síðustu línunni (`]);`).
 
+**Snið skráarinnar:** Lyklarnir mega vera með gæsalöppum (`"nafn": "Keldur"`) eða án (`nafn: "Keldur"`), og aukakomma á eftir síðasta atriði er leyfð. VS Code breytir þessu oft sjálfkrafa þegar þú vistar, og það skemmir ekkert: vafrinn og athugunarforritið skilja bæði sniðin. Sniðmátið hér að neðan er skrifað með gæsalöppum en má vera án þeirra.
+
 ## Að bæta við bæ
 
 **1. Veldu auðkenni (`id`).** Nafn bæjarins með lágstöfum, án íslenskra stafa og án bila:
@@ -32,7 +34,7 @@ Sendu mér möppuna og ég minnka myndirnar í lotu.
 Tugabrot eru skrifuð með punkti (65.6038), ekki kommu.
 
 **4. Bættu færslu við `data/baeir.js`.** Afritaðu sniðmátið hér að neðan, límdu það á undan síðustu línunni `]);`
-og fylltu út. Komma á að vera á milli færslna (og á milli mynda), en **ekki** á eftir þeirri síðustu.
+og fylltu út. Komma á að vera á milli færslna (og á milli mynda).
 
 **5. Opnaðu `LandidBujardir.html` með tvísmelli** og athugaðu að bærinn birtist á kortinu.
 Hann birtist sjálfkrafa líka í stafrófsyfirlitinu (`LandidYfirlit.html`). Þú þarft ekki að gera neitt fleira.
@@ -76,7 +78,7 @@ en hann þarf ekki að vera með.
 
 ## Algeng mistök
 
-- **Komma vantar** milli færslna eða mynda, eða **aukakomma** á eftir síðustu færslu eða síðustu mynd. VS Code undirstrikar slíkt með rauðu.
+- **Komma vantar** milli færslna, milli reita eða milli mynda. VS Code undirstrikar slíkt með rauðu. (Aukakomma á eftir *síðasta* atriðinu er í lagi.)
 - **Gæsalappir (`"`) inni í texta** brjóta skrána. Notaðu „svona“ gæsalappir í textanum.
 - **Hástafir eða íslenskir stafir í skráarnöfnum.** Vefurinn greinir á milli `Keldur-1.jpg` og `keldur-1.jpg`.
 - **Skráarending sem passar ekki:** `laufas-1.png` er ekki `laufas-1.jpg`.
@@ -96,9 +98,12 @@ Ráð í VS Code: `Shift+Alt+F` lagar inndrátt.
 
 ## Kortagerð
 
-Í stikunni fyrir ofan kortið er val á milli **Götukorts** (Esri) og **Landslags** (OpenTopoMap). Heimildalínan undir kortinu breytist með valinu.
-Götukort er sjálfgefið. Hægt er að opna kortið með `?kort=esri` eða `?kort=topo` aftan við slóðina.
-Kortaveiturnar eru skilgreindar í `PROVIDERS` efst í `js/landsbyggd.js`.
+Í stikunni fyrir ofan kortið er val á kortagerð: **Götukort**, **Landakort**, **Ljóst kort**, **Landslag** og **Loftmynd**. Heimildalínan undir kortinu breytist með valinu.
+Götukort er sjálfgefið. Hægt er að opna kortið með `?kort=esri`, `?kort=landakort`, `?kort=ljost`, `?kort=topo` eða `?kort=loftmynd` aftan við slóðina.
+
+Til að **breyta sjálfgefnu korti**: breyttu `var DEFAULT_PROVIDER = "esri";` í `js/landsbyggd.js`.
+Til að **fjarlægja kortagerð úr valinu**: eyddu henni úr `PROVIDERS` í sömu skrá.
+Til að **bæta við kortagerð**: afritaðu einn lið í `PROVIDERS` og breyttu nafni, flísaslóð og heimildartexta.
 
 Ekki nota `tile.openstreetmap.org` (hann lokar á síður sem eru opnaðar með tvísmelli og sýnir „403 Access blocked“) né CARTO (krefst API-lykils).
 
