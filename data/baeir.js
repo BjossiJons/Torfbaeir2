@@ -8,7 +8,7 @@ window.BAEIR = (window.BAEIR || []).concat([
     lat: 65.1812,
     lng: -18.5118,
     lysing:
-      "Ábær er kirkjujörð innst í Skagafirði, eyðijörð en kirkju vel við haldið",
+      "Ábær er gömul landnámsjörð og kirkjustaður í Austurdal í Skagafirði, austan við Austari-Jökulsá, í fyrrum Akrahreppi. Bærinn fór í eyði árið 1941, en kirkjan stendur enn ásamt tóftum bæjarhúsa og torfhlaðinna útihúsa.",
     myndir: [
       { src: "abaer-1.jpg", texti: "Torfbærinn, trúlega tekið nálægt 1950" },
     ],
@@ -17,8 +17,8 @@ window.BAEIR = (window.BAEIR || []).concat([
     id: "gautland",
     nafn: "Gautlönd",
     stadsetning: "Mývatnssveit",
-    lat: 65.5808,
-    lng: -17.1764,
+    lat: 65.5523,
+    lng: -17.1318,
     lysing: "Gautlönd - Torfbær í Mývatnssveit",
     myndir: [
       { src: "gautland-1.jpg", texti: "Torfbærinn Gautlönd í Mývatnssveit" },
@@ -28,10 +28,10 @@ window.BAEIR = (window.BAEIR || []).concat([
     id: "keldur",
     nafn: "Keldur",
     stadsetning: "Rangárvallasýsla",
-    lat: 63.4945,
-    lng: -20.0526,
+    lat: 63.8229,
+    lng: -20.071,
     lysing:
-      "Keldur á Rangárvöllum eru meðal merkustu varðveittu torfbæja landsins.",
+      "Keldur eru einn merkasti sögustaður landsins þegar kemur að varðveislu gamalla torfbæja. Þar hefur verið búið frá landnámsöld og er gamli torfbærinn meðal elstu varðveittu íbúðarhúsa landsins.",
     myndir: [
       { src: "keldur-1.jpg", texti: "Keldur á Rangárvöllum." },
       { src: "keldur-2.jpg", texti: "" },
@@ -42,10 +42,10 @@ window.BAEIR = (window.BAEIR || []).concat([
     id: "laufas",
     nafn: "Laufás",
     stadsetning: "Eyjafjörður",
-    lat: 65.1818,
-    lng: -18.5324,
+    lat: 65.8959,
+    lng: -18.0692,
     lysing:
-      "Laufás í Grýtubakkahreppi við Eyjafjörð er stór og vel þekktur torfbær sem stendur enn í dag",
+      "Laufás er forn stórbýlisjörð, kirkjustaður og prestssetur í Grýtubakkahreppi. Gamli Laufásbærinn er einn best varðveitti torfbær landsins og gott dæmi um norðlenska burstabæi. ",
     myndir: [{ src: "laufas-1.jpg", texti: "Torfbærinn Laufás í Eyjafirði" }],
   },
   {
@@ -57,11 +57,20 @@ window.BAEIR = (window.BAEIR || []).concat([
     lysing:
       "Galtalækur í Landsveit, í gamla Landmannahreppi í Rangárvallasýslu, nú Rangárþingi ytra, er mjög áhugaverð jörð frá sögulegu sjónarmiði. Þar eru merki um búsetu allt frá víkingaöld og saga jarðarinnar er meðal annars tengd eldgosum í Heklu, gömlum búskaparháttum og samgöngum yfir Ytri-Rangá",
     myndir: [
-      { src: "Galtalaekur-1.jpg", texti: "Galtalækur árið 1886, franskur ljósmyndari" },
-      { src: "Galtalaekur-2.jpg", texti: "Galtalækur á bilinu 1890-1900.  Fredrick Howell myndaði" },
-      { src: "Galtalaekur-3.jpg", texti: "Galtalækur á bilinu 1890-1900. Fredrick Howell myndaði." },  
-      { src: "Galtalaekur-4.jpg", texti: "Heimilisfólk á Galtalæk um 1900." },  
-      ],
+      {
+        src: "galtalaekur-1.jpg",
+        texti: "galtalækur árið 1886, franskur ljósmyndari",
+      },
+      {
+        src: "galtalaekur-2.jpg",
+        texti: "Galtalækur á bilinu 1890-1900.  Fredrick Howell myndaði",
+      },
+      {
+        src: "galtalaekur-3.jpg",
+        texti: "Galtalækur á bilinu 1890-1900. Fredrick Howell myndaði.",
+      },
+      { src: "galtalaekur-4.jpg", texti: "Heimilisfólk á Galtalæk um 1900." },
+    ],
   },
   {
     id: "adalbol",
@@ -71,16 +80,18 @@ window.BAEIR = (window.BAEIR || []).concat([
     lng: -15.571187,
     lysing:
       "Aðalból er innsti bær í Hrafnkelsdal, í gamla Jökuldalshreppi, nú í sveitarfélaginu Múlaþingi. Samkvæmt Hrafnkels sögu Freysgoða reisti Hrafnkell Hallfreðarson bæ að Aðalbóli á 10. öld",
-    myndir: [{ src: "adalbol-1.jpg", texti: "Aðalból í Hrafnkelsdal, ártal óvíst" }],
+    myndir: [
+      { src: "adalbol-1.jpg", texti: "Aðalból í Hrafnkelsdal, ártal óvíst" },
+    ],
   },
   {
-  id: "alfholl",
+    id: "alfholl",
     nafn: "Álfhóll",
     stadsetning: "Húnavatnssýsla",
-    lat: 65.0181,
-    lng: -15.571187,
+    lat: 65.9014,
+    lng: -20.278,
     lysing:
       "Álfhóll er gömul bújörð í fyrrum Skagahreppi í Austur-Húnavatnssýslu. Samkvæmt Jarðabók Árna Magnússonar og Páls Vídalíns frá 1708 var Álfhóll upphaflega hjáleiga frá Hofi",
-    myndir: [{ src: "Alfholl-1.jpg", texti: "Tóftir gamla Álfhóls bæjarins"}],
+    myndir: [{ src: "alfholl-1.jpg", texti: "Tóftir gamla Álfhóls bæjarins" }],
   },
 ]);
