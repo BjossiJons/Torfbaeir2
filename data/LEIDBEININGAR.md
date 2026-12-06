@@ -98,10 +98,10 @@ Ráð í VS Code: `Shift+Alt+F` lagar inndrátt.
 
 ## Kortagerð
 
-Í stikunni fyrir ofan kortið er val á kortagerð: **Götukort**, **Landakort**, **Ljóst kort**, **Landslag** og **Loftmynd**. Heimildalínan undir kortinu breytist með valinu.
-Götukort er sjálfgefið. Hægt er að opna kortið með `?kort=esri`, `?kort=landakort`, `?kort=ljost`, `?kort=topo` eða `?kort=loftmynd` aftan við slóðina.
+Í stikunni fyrir ofan kortið er val á kortagerð: **Landslag** og **Loftmynd**. Heimildalínan undir kortinu breytist með valinu.
+Landslag er sjálfgefið. Hægt er að opna kortið með `?kort=topo` eða `?kort=loftmynd` aftan við slóðina.
 
-Til að **breyta sjálfgefnu korti**: breyttu `var DEFAULT_PROVIDER = "esri";` í `js/landsbyggd.js`.
+Til að **breyta sjálfgefnu korti**: breyttu `var DEFAULT_PROVIDER = "topo";` í `js/landsbyggd.js`.
 Til að **fjarlægja kortagerð úr valinu**: eyddu henni úr `PROVIDERS` í sömu skrá.
 Til að **bæta við kortagerð**: afritaðu einn lið í `PROVIDERS` og breyttu nafni, flísaslóð og heimildartexta.
 

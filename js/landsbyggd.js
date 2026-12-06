@@ -17,8 +17,8 @@
     maxSuggestions: 8
   };
   /*
-    Kortagerðir (Esri og OpenTopoMap). Valið í stikunni breytir um kortagerð.
-    Hægt er að opna kortið með ?kort=esri, ?kort=landakort, ?kort=ljost, ?kort=topo eða ?kort=loftmynd aftan við slóðina.
+    Kortagerðir: Landslag (OpenTopoMap) og Loftmynd (Esri). Valið í stikunni breytir um kortagerð.
+    Hægt er að opna kortið með ?kort=topo eða ?kort=loftmynd aftan við slóðina.
     OpenStreetMap-flísar (tile.openstreetmap.org) eru ekki notaðar: þær loka á síður sem eru opnaðar með tvísmelli (403).
     CARTO er ekki notað því það krefst API-lykils.
     Heimildartextinn er skrifaður í upprunalegri mynd því leyfisskilmálar krefjast hans.
@@ -29,24 +29,6 @@
     Ath.: tone: false slekkur á hlýja litatóninum (sjá .leaflet-tile-pane í css/landsbyggd.css), t.d. fyrir loftmyndir.
   */
   var PROVIDERS = {
-    esri: {
-      name: "Götukort",
-      layers: [{ url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", options: { maxZoom: 19 } }],
-      credit: "Tiles © Esri — Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), TomTom, 2012"
-    },
-    landakort: {
-      name: "Landakort",
-      layers: [{ url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", options: { maxZoom: 19 } }],
-      credit: "Tiles © Esri — Esri, DeLorme, NAVTEQ, TomTom, Intermap, iPC, USGS, FAO, NPS, NRCAN, GeoBase, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), and the GIS User Community"
-    },
-    ljost: {
-      name: "Ljóst kort",
-      layers: [
-        { url: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", options: { maxNativeZoom: 16, maxZoom: 18 } },
-        { url: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", options: { maxNativeZoom: 16, maxZoom: 18 } }
-      ],
-      credit: "Tiles © Esri — Esri, DeLorme, NAVTEQ"
-    },
     topo: {
       name: "Landslag",
       layers: [{ url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", options: { subdomains: "abc", maxNativeZoom: 17, maxZoom: 18 } }],
@@ -59,7 +41,7 @@
       credit: "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
     }
   };
-  var DEFAULT_PROVIDER = "esri";
+  var DEFAULT_PROVIDER = "topo";
 
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var narrow = window.matchMedia("(max-width: 820px)");
