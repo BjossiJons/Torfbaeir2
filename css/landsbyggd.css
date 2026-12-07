@@ -216,10 +216,19 @@
 }
 
 .landsbyggd-page .map-credit {
-  margin: 10px 0 0;
+  position: absolute;
+  z-index: 1; /* yfir kortinu, undir spjaldinu */
+  left: 0;
+  bottom: 0;
+  max-width: calc(100% - 12px);
+  margin: 0;
+  padding: 2px 6px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.62rem;
+  line-height: 1.4;
   color: var(--stone-text);
+  background: rgba(255, 255, 255, 0.7);
+  pointer-events: auto;
 }
 
 .landsbyggd-page .map-credit a {

@@ -32,13 +32,13 @@
     topo: {
       name: "Landslag",
       layers: [{ url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", options: { subdomains: "abc", maxNativeZoom: 17, maxZoom: 18 } }],
-      credit: 'Gögn: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-þátttakendur, SRTM | Kort: © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
+      credit: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
     },
     loftmynd: {
       name: "Loftmynd",
       tone: false,
       layers: [{ url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", options: { maxZoom: 19 } }],
-      credit: "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+      credit: '© <a href="https://www.esri.com">Esri</a>, Maxar, Earthstar Geographics'
     }
   };
   var DEFAULT_PROVIDER = "topo";
@@ -88,7 +88,7 @@
       return L.tileLayer(l.url, Object.assign({ maxZoom: 18 }, l.options));
     })).addTo(map);
     stageEl.classList.toggle("no-tone", p.tone === false);
-    creditEl.innerHTML = "Kort: " + p.credit; // fastir strengir úr þessari skrá, aldrei gögn frá notanda
+    creditEl.innerHTML = p.credit; // fastir strengir úr þessari skrá, aldrei gögn frá notanda
     basemapEl.value = PROVIDERS[key] ? key : DEFAULT_PROVIDER;
   }
   Object.keys(PROVIDERS).forEach(function (k) {
