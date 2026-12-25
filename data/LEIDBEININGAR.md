@@ -20,6 +20,8 @@ eða síðustu línunni (`]);`).
 
 ## Að bæta við bæ
 
+**Einfaldast:** opnaðu `ritill.html` (tannhjólið neðst á Um vefinn) í Edge eða Chrome. Þar er listi yfir bæi, hægt að breyta þeim og skrá nýjan bæ, og ritillinn skrifar í `data/baeir.js`. Settu myndirnar fyrst í `Myndir/Baeir/<id>/`; þá velurðu þær úr lista í ritlinum. Skrefin hér að neðan lýsa því að gera þetta handvirkt.
+
 **1. Veldu auðkenni (`id`).** Nafn bæjarins með lágstöfum, án íslenskra stafa og án bila:
 Glaumbær → `glaumbaer`, Hof á Skaga → `hof-a-skaga`.
 Stafir: á→a, é→e, í→i, ó→o, ú→u, ý→y, þ→th, ð→d, æ→ae, ö→o.

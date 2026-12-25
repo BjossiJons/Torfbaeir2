@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="is">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Ritill bæja | Torfbæir á Íslandi</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/ritill.css" />
+  </head>
+  <body class="ritill-page">
+    <header class="topbar">
+      <nav class="nav" aria-label="Aðalvalmynd">
+        <a href="index.html" class="brand">Torfbæir á Íslandi</a>
+        <div class="menu">
+          <a href="RvkTomthus.html">Reykjavík</a>
+          <a href="RvkBujardir.html">Höfuðborgarsvæðið</a>
+          <a href="LandidBujardir.html">Landsbyggðin</a>
+          <a href="Borgarkort.html">Kort</a>
+          <a href="um-vefinn.html">Um vefinn</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="ritill">
+      <div class="ritill-head">
+        <span class="eyebrow">Viðhald</span>
+        <h1>Ritill bæja á landsbyggðinni</h1>
+        <p id="status" class="ritill-status" role="status"></p>
+      </div>
+
+      <!-- Tenging við verkefnismöppuna -->
+      <section id="connect" class="card ritill-connect" hidden>
+        <p id="connect-text">
+          Ritillinn les og skrifar <code>data/baeir.js</code> beint. Veldu möppuna
+          <strong>Torfbaeir2</strong> (verkefnismöppuna) og leyfðu breytingar þegar vafrinn spyr.
+        </p>
+        <div class="ritill-actions">
+          <button type="button" id="btn-reopen" class="r-btn r-btn-primary" hidden>Opna aftur</button>
+          <button type="button" id="btn-pick" class="r-btn">Velja verkefnismöppu</button>
+        </div>
+      </section>
+
+      <section id="unsupported" class="card ritill-connect" hidden>
+        <p>
+          Þessi vafri getur ekki skrifað í skrár á tölvunni. Opnaðu síðuna í <strong>Edge</strong>
+          eða <strong>Chrome</strong>.
+        </p>
+      </section>
+
+      <div id="editor" class="ritill-grid" hidden>
+        <!-- Listi yfir bæi -->
+        <aside class="ritill-list card">
+          <div class="ritill-list-head">
+            <button type="button" id="btn-new" class="r-btn r-btn-primary">+ Nýr bær</button>
+            <input type="search" id="search" placeholder="Leita…" aria-label="Leita að bæ" />
+            <p id="count" class="ritill-count"></p>
+          </div>
+          <ul id="farm-list" class="ritill-farms"></ul>
+        </aside>
+
+        <!-- Form -->
+        <section class="ritill-form card">
+          <p id="form-empty" class="ritill-empty">Veldu bæ úr listanum eða smelltu á „+ Nýr bær“.</p>
+
+          <form id="form" hidden novalidate>
+            <div class="ritill-form-head">
+              <h2 id="form-title"></h2>
+              <a id="map-link" href="#" target="_blank" rel="noopener" hidden>Skoða á kortinu ↗</a>
+            </div>
+
+            <div id="errors" class="ritill-errors" role="alert" hidden></div>
+
+            <label class="r-field">
+              <span>Nafn <em>*</em></span>
+              <input type="text" id="f-nafn" autocomplete="off" />
+            </label>
+
+            <label class="r-field">
+              <span>Auðkenni (id) <em>*</em></span>
+              <input type="text" id="f-id" autocomplete="off" spellcheck="false" />
+              <small id="id-hint"></small>
+            </label>
+
+            <label class="r-field">
+              <span>Staðsetning</span>
+              <input type="text" id="f-stadsetning" autocomplete="off" placeholder="t.d. Austurdalur í Skagafirði" />
+            </label>
+
+            <label class="r-field">
+              <span>Hnit <em>*</em></span>
+              <input type="text" id="f-hnit" autocomplete="off" spellcheck="false" placeholder="65.6038, -19.5087" />
+              <small>
+                Í Google Maps: hægri-smelltu á bæjarstæðið og smelltu á hnitin efst. Límdu þau svo hér.
+                <a id="gmaps-link" href="#" target="_blank" rel="noopener" hidden>Skoða hnitin í Google Maps ↗</a>
+              </small>
+            </label>
+
+            <label class="r-field">
+              <span>Lýsing</span>
+              <textarea id="f-lysing" rows="6"></textarea>
+            </label>
+
+            <label class="r-field">
+              <span>Síða með ítarefni</span>
+              <input type="text" id="f-sida" autocomplete="off" spellcheck="false" placeholder="t.d. Tomthus/T-Hali.html" />
+              <small>Má vera autt. Ef fyllt út birtist „Lesa meira“ í spjaldinu á kortinu.</small>
+            </label>
+
+            <fieldset class="r-images">
+              <legend>Myndir</legend>
+              <p id="img-folder" class="ritill-note"></p>
+              <ol id="img-list" class="ritill-images"></ol>
+              <div class="ritill-actions">
+                <button type="button" id="btn-add-img" class="r-btn">+ Bæta við mynd</button>
+                <button type="button" id="btn-reload-img" class="r-btn">Endurlesa myndamöppu</button>
+                <button type="button" id="btn-make-folder" class="r-btn" hidden>Búa til möppuna</button>
+              </div>
+            </fieldset>
+
+            <div class="ritill-save">
+              <button type="submit" id="btn-save" class="r-btn r-btn-primary">Vista í baeir.js</button>
+              <button type="button" id="btn-cancel" class="r-btn">Hætta við breytingar</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer>Torfbæir á Íslandi — ritill</footer>
+
+    <script src="js/ritill.js"></script>
+  </body>
+</html>

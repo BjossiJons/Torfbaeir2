@@ -62,6 +62,27 @@
   line-height: 1.65;
 }
 
+.about-page footer {
+  position: relative;
+}
+
+.ritill-tannhjol {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  padding: 6px;
+  color: var(--stone);
+  transition: color 0.2s, transform 0.4s;
+}
+
+.ritill-tannhjol:hover,
+.ritill-tannhjol:focus-visible {
+  color: var(--rust);
+  transform: translateY(-50%) rotate(60deg);
+}
+
 @media (max-width: 800px) {
   .about-page .facts {
     grid-template-columns: 1fr;
