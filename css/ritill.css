@@ -1,5 +1,10 @@
 /* Ritill bæja (ritill.html) – aðeins notaður staðbundið. */
 
+/* „hidden“ á að fela, líka þar sem display er sett hér að neðan (t.d. .ritill-grid). */
+.ritill [hidden] {
+  display: none !important;
+}
+
 .ritill {
   max-width: var(--content-width);
   margin: 0 auto;
@@ -241,6 +246,15 @@ code {
   border-left: 3px solid var(--rust);
   background: #f6e6dc;
   color: var(--ink);
+}
+
+.ritill-errors p {
+  margin: 0 0 6px;
+}
+
+.ritill-tech {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
 }
 
 .ritill-errors ul {

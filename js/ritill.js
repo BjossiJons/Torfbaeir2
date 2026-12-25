@@ -179,18 +179,39 @@
     }).catch(function (e) {
       state.root = null;
       if (e && e.name === "NotFoundError") {
-        setStatus("Skráin data/baeir.js fannst ekki í „" + root.name + "“. Veldu verkefnismöppuna Torfbaeir2.", true);
+        connectError("Mappan „" + root.name + "“ var valin, en í henni fannst ekki data/baeir.js. " +
+          "Veldu sjálfa verkefnismöppuna Torfbaeir2 (þá sem inniheldur möppurnar data, js og Myndir), ekki möppu inni í henni.", e);
       } else {
-        setStatus("Gat ekki lesið data/baeir.js: " + (e && e.message ? e.message : e), true);
+        connectError("Mappan „" + root.name + "“ var valin, en ekki tókst að lesa data/baeir.js.", e);
       }
-      $("connect").hidden = false;
     });
   }
 
+  // Sýnir villu greinilega í tengireitnum, með tæknilegu heiti villunnar til að auðvelda bilanaleit.
+  function connectError(msg, e) {
+    if (e) { console.error(e); }
+    var box = $("connect-error");
+    box.textContent = "";
+    box.appendChild(el("p", { text: msg }));
+    if (e) { box.appendChild(el("p", { class: "ritill-tech" }, [el("code", { text: (e.name || "Villa") + ": " + (e.message || e) })])); }
+    box.hidden = false;
+    setStatus("");
+    $("connect").hidden = false;
+  }
+
   function pickFolder() {
+    $("connect-error").hidden = true;
     window.showDirectoryPicker({ id: "torfbaeir", mode: "readwrite" })
       .then(connect)
-      .catch(function (e) { if (e && e.name !== "AbortError") { setStatus("Gat ekki opnað möppu: " + e.message, true); } });
+      .catch(function (e) {
+        if (e && e.name === "AbortError") {
+          connectError("Engin mappa var valin, eða vafrinn hafnaði möppunni. Ef þú valdir Torfbaeir2: smelltu einu sinni á hana " +
+            "(ekki tvísmella inn í hana) og síðan á hnappinn „Velja möppu“ / „Select folder“. Ef það dugar ekki, prófaðu að fara " +
+            "í möppuna í gegnum H: drifið (H:\\My Documents\\GitHub\\Torfbaeir2).", e);
+        } else {
+          connectError("Vafrinn gat ekki opnað möppuna.", e);
+        }
+      });
   }
 
   // Sýnir tengireitinn, nema búið sé að tengjast (t.d. ef valið var áður en geymt handfang fannst).
@@ -214,7 +235,8 @@
         btn.onclick = function () {
           h.requestPermission({ mode: "readwrite" }).then(function (p2) {
             if (p2 === "granted") { connect(h); }
-          });
+            else { connectError("Vafrinn veitti ekki leyfi til að breyta skrám í möppunni (svar: " + p2 + ")."); }
+          }).catch(function (e) { connectError("Ekki tókst að opna möppuna aftur. Prófaðu „Velja verkefnismöppu“.", e); });
         };
         showConnect();
       });
