@@ -1,7 +1,18 @@
 {
   "permissions": {
     "allow": [
-      "PowerShell(git *)"
+      "PowerShell(git *)",
+      "Read(/**)",
+      "Edit(/**)",
+      "Grep",
+      "Glob",
+      "Bash(\"C:/Program Files/Python/python.exe\" tools/athuga-gogn.py*)",
+      "PowerShell(& \"C:\\Program Files\\Python\\python.exe\" tools/athuga-gogn.py*)",
+      "Bash(node --check *)",
+      "PowerShell(node --check *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)"
     ]
   }
 }

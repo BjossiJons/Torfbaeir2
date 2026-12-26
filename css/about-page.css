@@ -77,6 +77,11 @@
   transition: color 0.2s, transform 0.4s;
 }
 
+/* display: inline-flex að ofan myndi annars hnekkja hidden-eigindinni */
+.ritill-tannhjol[hidden] {
+  display: none;
+}
+
 .ritill-tannhjol:hover,
 .ritill-tannhjol:focus-visible {
   color: var(--rust);

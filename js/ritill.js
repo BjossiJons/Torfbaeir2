@@ -24,6 +24,7 @@
     images: [],        // myndalínur í forminu: { src, texti, heimild, extra }
     folderFiles: null, // skrár í myndamöppu bæjarins (null = mappan finnst ekki)
     idTouched: false,  // hefur auðkenni nýs bæjar verið slegið inn handvirkt?
+    origId: null,      // auðkenni bæjarins eins og það er í skránni (null = nýr bær)
     dirty: false
   };
 
@@ -96,10 +97,20 @@
     return root.getDirectoryHandle("data").then(function (d) { return d.getFileHandle("baeir.js"); });
   }
 
-  function readDataText() {
+  // Á netdrifi getur tímastimpill skrárinnar breyst milli getFile() og text() (t.d. rétt eftir
+  // vistun), og þá kastar vafrinn InvalidStateError. Þá er einfaldlega lesið aftur eftir smástund.
+  function readDataText(tries) {
+    tries = tries || 0;
     return dataFileHandle(state.root)
       .then(function (fh) { return fh.getFile(); })
-      .then(function (f) { return f.text(); });
+      .then(function (f) { return f.text(); })
+      .catch(function (e) {
+        if (e && e.name === "InvalidStateError" && tries < 5) {
+          return new Promise(function (r) { setTimeout(r, 300 * (tries + 1)); })
+            .then(function () { return readDataText(tries + 1); });
+        }
+        throw e;
+      });
   }
 
   // Keyrir skrána á sama hátt og vafrinn gerir á kortasíðunni, með „gervi-window“.
@@ -157,10 +168,31 @@
     return text.replace(/\n/g, nl);
   }
 
-  function writeData(text) {
+  // Vafrinn skrifar fyrst í tímabundna skrá (baeir.js.crswap) og setur hana svo í stað baeir.js.
+  // Á netdrifi getur síðasta skrefið brugðist (t.d. ef vírusvörn er að skoða skrána). Þá er
+  // athugað hvort skráin hafi samt skrifast, og annars reynt aftur eftir smástund.
+  function writeData(text, tries) {
+    tries = tries || 0;
     return dataFileHandle(state.root)
       .then(function (fh) { return fh.createWritable(); })
-      .then(function (w) { return w.write(text).then(function () { return w.close(); }); });
+      .then(function (w) {
+        return w.write(text).then(function () { return w.close(); }, function (e) {
+          return w.abort().catch(function () {}).then(function () { throw e; });
+        });
+      })
+      .catch(function (e) {
+        console.warn("Ritill: skrif á baeir.js mistókust (tilraun " + (tries + 1) + ")", e);
+        if (e && (e.name === "NotAllowedError" || e.name === "SecurityError")) { throw e; }
+        return readDataText().catch(function () { return null; }).then(function (now) {
+          if (now === text) { return; } // skráin skrifaðist þrátt fyrir villuna
+          if (tries >= 3) {
+            var err = new Error("Gat ekki skrifað data/baeir.js (" + (e && e.name ? e.name + ": " : "") + (e && e.message ? e.message : e) + ")");
+            throw err;
+          }
+          return new Promise(function (r) { setTimeout(r, 700 * (tries + 1)); })
+            .then(function () { return writeData(text, tries + 1); });
+        });
+      });
   }
 
   // ---------- Tenging við möppuna ----------
@@ -216,7 +248,7 @@
 
   // Sýnir tengireitinn, nema búið sé að tengjast (t.d. ef valið var áður en geymt handfang fannst).
   function showConnect() {
-    if (!state.root) { $("connect").hidden = false; }
+    if (!state.root) { setStatus(""); $("connect").hidden = false; }
   }
 
   function init() {
@@ -225,6 +257,16 @@
       return;
     }
     $("btn-pick").addEventListener("click", pickFolder);
+    // Á netdrifi getur vafrinn hangið við að opna möppuna frá því síðast án þess að svara.
+    // Þá er möppuvalið sýnt eftir smástund svo síðan standi ekki auð.
+    setStatus("Opna möppuna sem var notuð síðast…");
+    setTimeout(function () {
+      if ($("editor").hidden && $("connect").hidden) {
+        console.warn("Ritill: ekkert svar við opnun geymdrar möppu eftir 5 sek.");
+        setStatus("Ekki tókst að opna möppuna sem var notuð síðast (vafrinn svaraði ekki). Veldu hana aftur.", true);
+        $("connect").hidden = false;
+      }
+    }, 5000);
     loadHandle().then(function (h) {
       if (!h) { showConnect(); return; }
       return h.queryPermission({ mode: "readwrite" }).then(function (p) {
@@ -260,6 +302,8 @@
     $("btn-add-img").addEventListener("click", addImage);
     $("btn-reload-img").addEventListener("click", function () { loadFolder().then(renderImages); });
     $("btn-make-folder").addEventListener("click", makeFolder);
+    $("btn-rename-id").addEventListener("click", startRename);
+    $("btn-delete").addEventListener("click", deleteFarm);
     window.addEventListener("beforeunload", function (e) {
       if (state.dirty) { e.preventDefault(); e.returnValue = ""; }
     });
@@ -310,9 +354,12 @@
     $("f-nafn").value = f.nafn || "";
     $("f-id").value = f.id || "";
     $("f-id").readOnly = !isNew;
+    state.origId = isNew ? null : (f.id || "");
+    $("btn-rename-id").hidden = isNew;
+    $("btn-delete").hidden = isNew;
     $("id-hint").textContent = isNew
       ? "Myndirnar fara í möppuna Myndir/Baeir/<auðkenni>/. Búið til sjálfkrafa úr nafninu; lágstafir án íslenskra stafa."
-      : "Ekki hægt að breyta auðkenni, því myndamappan og tenglar á kortið nota það.";
+      : "Auðkennið er líka nafn myndamöppunnar Myndir/Baeir/" + (f.id || "") + "/.";
     $("f-stadsetning").value = f.stadsetning || "";
     $("f-hnit").value = (typeof f.lat === "number" && typeof f.lng === "number") ? f.lat + ", " + f.lng : "";
     $("f-lysing").value = f.lysing || "";
@@ -356,6 +403,21 @@
 
   function folderId() {
     return $("f-id").value.trim();
+  }
+
+  // Er verið að breyta auðkenni bæjar sem þegar er til?
+  function isRenaming() {
+    return state.origId !== null && folderId() !== state.origId;
+  }
+
+  // Opnar auðkennisreitinn. Ritillinn endurnefnir ekki möppuna sjálfur; það er gert í Explorer.
+  function startRename() {
+    $("btn-rename-id").hidden = true;
+    $("f-id").readOnly = false;
+    $("id-hint").textContent = "Sláðu inn nýja auðkennið. Endurnefndu síðan möppuna Myndir/Baeir/" + state.origId +
+      "/ í Explorer í sama nafn og smelltu á „Endurlesa myndamöppu“. Myndanöfn og textar haldast óbreytt.";
+    $("f-id").focus();
+    $("f-id").select();
   }
 
   function loadFolder() {
@@ -402,9 +464,13 @@
     var id = folderId();
     var files = state.folderFiles;
     var note = $("img-folder");
-    $("btn-make-folder").hidden = !(files === null && ID_RX.test(id));
+    // Við nafnabreytingu á að endurnefna gömlu möppuna, ekki búa til nýja tóma.
+    $("btn-make-folder").hidden = !(files === null && ID_RX.test(id) && !isRenaming());
     if (!ID_RX.test(id)) {
       note.textContent = "Fylltu út nafn og auðkenni fyrst; þá sést myndamappan.";
+    } else if (files === null && isRenaming()) {
+      note.textContent = "Mappan Myndir/Baeir/" + id + "/ finnst ekki ennþá. Endurnefndu möppuna Myndir/Baeir/" +
+        state.origId + "/ í Explorer í „" + id + "“ og smelltu á „Endurlesa myndamöppu“.";
     } else if (files === null) {
       note.textContent = "Mappan Myndir/Baeir/" + id + "/ er ekki til. Búðu hana til, settu myndirnar þar og smelltu á „Endurlesa myndamöppu“.";
     } else {
@@ -540,13 +606,43 @@
     showErrors(r.errors, r.bad);
     if (r.errors.length) { setStatus("Ekki vistað – lagaðu atriðin í rauða kassanum.", true); return; }
 
+    var oldId = state.origId;
+    var renamed = isRenaming();
+    if (!renamed) { writeFarm(r, null); return; }
+    // Athuga hvort búið sé að endurnefna möppuna áður en vistað er.
+    loadFolder().then(function () {
+      renderImages();
+      if (state.folderFiles === null && !confirm(
+        "Mappan Myndir/Baeir/" + r.farm.id + "/ finnst ekki ennþá.\n\n" +
+        "Vista samt? Myndirnar birtast ekki fyrr en mappan Myndir/Baeir/" + oldId + "/ hefur verið endurnefnd í „" + r.farm.id + "“.")) {
+        setStatus("Ekki vistað.", true);
+        return;
+      }
+      writeFarm(r, oldId);
+    });
+  }
+
+  function writeFarm(r, oldId) {
     var farms = state.farms.slice();
     var index = state.current === -1 ? farms.length : state.current;
     farms[index] = r.farm;
 
-    var btn = $("btn-save");
+    writeFarms(farms, $("btn-save"), function () {
+      state.current = index;
+      renderList();
+      showFarm(index);
+      setStatus("Vistað kl. " + clock() + ": " + r.farm.nafn +
+        (oldId ? " (auðkenni breytt úr „" + oldId + "“ í „" + r.farm.id + "“)" : "") +
+        ". " + farms.length + " bæir í data/baeir.js.");
+    });
+  }
+
+  // Skrifar nýjan bæjalista í baeir.js, eftir að hafa athugað að skránni hafi ekki verið breytt annars staðar.
+  function writeFarms(farms, btn, onDone) {
     btn.disabled = true;
-    readDataText().then(function (current) {
+    return readDataText().catch(function (e) {
+      throw new Error("Gat ekki lesið data/baeir.js fyrir vistun (" + (e && e.name ? e.name + ": " : "") + (e && e.message ? e.message : e) + ")");
+    }).then(function (current) {
       if (current !== state.fileText) {
         throw { outside: true };
       }
@@ -556,11 +652,8 @@
       return writeData(text).then(function () {
         state.fileText = text;
         state.farms = farms;
-        state.current = index;
         state.dirty = false;
-        renderList();
-        showFarm(index);
-        setStatus("Vistað kl. " + clock() + ": " + r.farm.nafn + ". " + farms.length + " bæir í data/baeir.js.");
+        onDone();
       });
     }).catch(function (e) {
       if (e && e.outside) {
@@ -569,6 +662,30 @@
         setStatus("Ekki vistað: " + (e && e.message ? e.message : e), true);
       }
     }).then(function () { btn.disabled = false; });
+  }
+
+  // Fjarlægir bæinn úr baeir.js. Myndamappan og myndirnar verða áfram á diskinum.
+  function deleteFarm() {
+    var i = state.current;
+    if (i === null || i === -1) { return; }
+    var f = state.farms[i];
+    var nafn = f.nafn || "(nafnlaus)";
+    if (!confirm("Eyða bænum „" + nafn + "“ úr data/baeir.js?\n\n" +
+      "Lýsing, hnit og myndatextar bæjarins hverfa úr gögnunum. Myndamappan Myndir/Baeir/" + f.id +
+      "/ og myndirnar í henni verða áfram á diskinum.\n\n" +
+      "Ef þú sérð eftir þessu má ná færslunni aftur í GitHub Desktop.")) { return; }
+
+    var farms = state.farms.slice();
+    farms.splice(i, 1);
+    writeFarms(farms, $("btn-delete"), function () {
+      state.current = null;
+      state.origId = null;
+      $("form").hidden = true;
+      $("form-empty").hidden = false;
+      renderList();
+      setStatus("Bænum „" + nafn + "“ var eytt kl. " + clock() + ". " + farms.length +
+        " bæir í data/baeir.js. Myndamappan Myndir/Baeir/" + f.id + "/ er óbreytt.");
+    });
   }
 
   init();

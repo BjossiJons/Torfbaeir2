@@ -184,6 +184,28 @@ code {
   margin-bottom: 18px;
 }
 
+/* „Eyða bæ“ lengst til hægri í vistunarröðinni, svo ekki sé smellt á hann óvart */
+.r-btn-danger {
+  margin-left: auto;
+  color: #a3322a;
+  border-color: #d3aaa4;
+}
+
+.r-btn-danger:hover {
+  background: #a3322a;
+  border-color: #a3322a;
+  color: #fff;
+}
+
+/* „Breyta auðkenni“ undir auðkennisreitnum; tómt (hæð 0) þegar hnappurinn er falinn */
+.r-id-tools {
+  margin: -10px 0 0;
+}
+
+.r-id-tools .r-btn {
+  margin-bottom: 18px;
+}
+
 .r-field > span,
 .r-images legend {
   font-family: var(--font-mono);

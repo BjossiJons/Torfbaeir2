@@ -13,6 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Ég breyti sjálfur `data/baeir.js` (bæi, texta). Ekki endurskrifa þá skrá, aðeins laga augljósar villur og segja mér hvað var breytt.
 - Eftir breytingar á gögnum eða myndum: keyra `tools/athuga-gogn.py` og segja mér niðurstöðuna.
 - Ekki gera commit eða push. Ég geri það sjálfur í GitHub Desktop.
+- Myndanöfn: lágstafir, `<id>-1.jpg`, `<id>-2.jpg` o.s.frv. Gamlar frummyndir (oft með íslenskum stöfum og bilum) eru geymdar viljandi í sömu möppu; ekki benda á þær sem vandamál.
 - Textar á vefnum eru á íslensku. Ekki umorða texta nema ég biðji um það.
 
 ## Uppbygging
@@ -22,8 +23,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `RvkBujardir.html`, `RvkTomthus.html` – bújarðir og tómthús í Reykjavík; `Borgarkort.html` – kort af Reykjavík (`js/map-links.js`).
 - `LandidBujardir.html` – Leaflet-kort af bæjum á landsbyggðinni; `LandidYfirlit.html` – stafrófsyfirlit sömu bæja.
 - `pdf-viewer.html` – birtir manntöl (PDF).
-- `ritill.html` (+ `js/ritill.js`, `css/ritill.css`) – ritill fyrir `data/baeir.js`, aðeins til staðbundinnar notkunar. Tannhjól neðst á `um-vefinn.html` vísar á hann og sést aðeins á `file://`/localhost. Notar File System Access (Edge/Chrome): les skrána með því að keyra hana með gervi-`window`, og skrifar hana alla upp á nýtt (athugasemdalínur efst haldast). Myndir eru aðeins valdar úr því sem er í `Myndir/Baeir/<id>/`; ritillinn eyðir aldrei né endurnefnir skrám. Ef reit er bætt við gögnin þarf `FARM_ORDER` í `js/ritill.js` líka að fá hann.
-
+- `ritill.html` (+ `js/ritill.js`, `css/ritill.css`) – ritill fyrir `data/baeir.js`, aðeins til staðbundinnar notkunar. Tannhjól neðst á `um-vefinn.html` vísar á hann og sést aðeins á `file://`/localhost. Notar File System Access (Edge/Chrome): les skrána með því að keyra hana með gervi-`window`, og skrifar hana alla upp á nýtt (athugasemdalínur efst haldast). Myndir eru aðeins valdar úr því sem er í `Myndir/Baeir/<id>/`; ritillinn eyðir aldrei né endurnefnir skrám eða möppur. „Breyta auðkenni“ breytir aðeins `id` í gögnunum; notandinn endurnefnir möppuna sjálfur í Explorer og ritillinn leiðbeinir. „Eyða bæ“ fjarlægir aðeins færsluna úr `baeir.js`; myndamappan verður eftir. Vinnueintakið er á staðbundnum C:-diski; GitHub er afritið. Ekki færa það á netdrif (H:/`\\lsh.is\...`): þar mistekst vistun ritilsins (`InvalidStateError` þegar vafrinn setur tímabundnu skrána í stað `baeir.js`) og möppuvalið getur hangið.
 **Möppur**
 - `Tomthus/` – ein síða á hvert tómthús í Reykjavík (`T-<nafn>.html`), nota `../js/pdf-popup.js`.
 - `Ibuar/` – manntöl á PDF-sniði (`Manntal-<nafn>.pdf`).
@@ -38,7 +38,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Reykjavík** (`RvkBujardir.html`, `RvkTomthus.html`, `Borgarkort.html`, `Tomthus/*.html`): handskrifaðar HTML-síður, ekki gagnadrifnar. Nýtt tómthús = ný `T-<nafn>.html` síða og tenglar á hana í yfirlitssíðunum/kortinu.
 - **Landsbyggðin** (`LandidBujardir.html`, `LandidYfirlit.html`): gagnadrifið úr `data/baeir.js`. Hleðsluröð skripta skiptir máli: `data/baeir.js` → `js/baeir-gogn.js` (staðfestir færslur og býr til `window.BaeirGogn`, myndaslóð = `Myndir/Baeir/<id>/<src>`) → `js/landsbyggd.js` eða `js/landid-yfirlit.js`. Færsla getur tengst Rvk-síðu með `sida`.
 - Vefurinn verður að virka þegar síður eru opnaðar beint af diski (`file://`). Þess vegna eru gögnin `.js` en ekki `.json`; ekki nota `fetch()` eða ES-module (`import`). Leaflet er geymt staðbundið í `js/vendor/`, ekki af CDN.
-- Snið gagna og reitir: sjá `data/LEIDBEININGAR.md`. Ef reit er bætt við þarf að uppfæra `FARM_KEYS`/`IMG_KEYS` í `tools/athuga-gogn.py`, `js/baeir-gogn.js` og `LEIDBEININGAR.md` saman.
+- Snið gagna og reitir: sjá `data/LEIDBEININGAR.md`. Ef reit er bætt við þarf að uppfæra saman: `FARM_KEYS`/`IMG_KEYS` í `tools/athuga-gogn.py`, `FARM_ORDER` í `js/ritill.js`, `item`-hlutinn í `js/baeir-gogn.js` (hann afritar aðeins þá reiti sem eru taldir þar upp) og `LEIDBEININGAR.md`.
+- Valmyndin (`<header class="topbar">` með `<div class="menu">`) er handafrituð í hverja HTML-síðu, líka í `Tomthus/` (með `../`-slóðum). Breyting á valmyndinni þarf að fara í allar síðurnar.
 
 ## Keyrsla athugunar
 
@@ -47,5 +48,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```
 "C:\Program Files\Python\python.exe" tools/athuga-gogn.py
 ```
+
+Keyra skipanir beint úr verkefnismöppunni, án `cd ... &&` fremst, svo þær passi við leyfislistann í `.claude/settings.local.json`.
 
 Skilar exit-kóða 1 ef VILLA finnst. Engin byggingarskref, lint eða prófanir eru til; til að skoða breytingu er síðan opnuð í vafra.
