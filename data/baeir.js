@@ -120,4 +120,39 @@ window.BAEIR = (window.BAEIR || []).concat([
       { src: "Ás Hrunamannahreppi.jpg", texti: "Bæjarhús á Ási, óvíst hvenær mynd tekin" },
     ],
   },
+  {
+    id: "audkula",
+    nafn: "Auðkúla",
+    stadsetning: "Austur Húnavatnssýsla",
+    lat: 65.50927,
+    lng: -20.03066,
+    lysing: "Auðkúla er forn bújörð og kirkjustaður í Svínavatnshreppi hinum forna, í Austur-Húnavatnssýslu. Jörðin stendur við Svínavatn og er meðal þekktari sögustaða sveitarinnar.\nAuðkúla tengist bæði landnámssögu Íslands og sögu kirkjubygginga. Þar stendur sérstæð átthyrnd timburkirkja frá 1894, ein fárra kirkna hérlendis með slíku byggingarlagi.\nSamkvæmt Landnámabók nam Eyvindur auðkúla allan Svínadal og reisti sér bæ að Auðkúlustöðum, sem er upphaflegt nafn jarðarinnar.\nMikilvæg heimild fyrir rannsókn á gamla torfbænum er fornleifaskráning Byggðasafns Skagfirðinga.  Vettvangsrannsókn fór fram sumarið 2009.\nÁður en núverandi kirkja var reist stóð torfkirkja innan gamla kirkjugarðsins.\nTorfkirkja var byggð árið 1835 og stóð til ársins 1894. Timburvirki hennar voru að stórum hluta endurnýtt við smíði núverandi timburkirkju.",
+    sida: "https://skraning.minjastofnun.is/Verkefni_2514.pdf",
+    myndir: [
+      { src: "audkula-1.jpg", texti: "Íbúðarhús og kirkja" },
+      { src: "audkula-2.jpg", texti: "Auðkúlukrikja, nýleg mynd" },
+    ],
+  },
+  {
+    id: "bangastadir",
+    nafn: "Bangastaðir",
+    stadsetning: "Kelduhverfi, Norður Þingeyjasýsla",
+    lat: 66.16835,
+    lng: -16.99628,
+    lysing: "Bangastaðir í Kelduhverfi í Norður-Þingeyjarsýslu, austan við Tjörnes og vestan við Jökulsá á Fjöllum. Jörðin tilheyrði áður Kelduneshreppi en er nú í sveitarfélaginu Norðurþingi.\nBangastaða er getið í Jarðabók Árna Magnússonar og Páls Vídalíns frá 1712. Bangastaðir fóru í eyði árið 1953.\nVarðveitt er landamerkjabréf jarðarinnar frá 20. júní 1893. Þar kemur fram að jörðin liggi að Máná og Fjallalandi og hafi átt rekahlunnindi við ströndina. Bangastaðahöfn er um 1–1,5 km austsuðaustan við bæinn, undir sjávarbjörgunum. Þar var sæmileg lending og stutt á góð fiskimið.",
+    myndir: [
+      { src: "bangastadir-1.jpg", texti: "" },
+    ],
+  },
+  {
+    id: "barkarstadir",
+    nafn: "Barkarstaðir",
+    stadsetning: "Fljótshlíð, Rangárvallasýsla",
+    lat: 63.7166,
+    lng: -19.7796,
+    lysing: "Barkarstaðir eru forn bújörð innarlega í Fljótshlíð í Rangárvallasýslu, í núverandi sveitarfélagi Rangárþingi eystra.  Elsta ritaða heimildin um jörðina er frá 1521.",
+    myndir: [
+      { src: "barkarstadir-1.jpg", texti: "Bærinn Barkarstaðir, Eyjafjallajökull í baksýn" },
+    ],
+  },
 ]);
