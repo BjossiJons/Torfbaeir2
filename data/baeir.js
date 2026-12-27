@@ -98,4 +98,26 @@ window.BAEIR = (window.BAEIR || []).concat([
       { src: "artun-kjalarnes-4.jpg", texti: "Tóftir gamla torfbæjarins" },
     ],
   },
+  {
+    id: "as-fellum",
+    nafn: "Ás",
+    stadsetning: "Fellum, Norður Múlssýsla",
+    lat: 65.202013,
+    lng: -14.602671,
+    lysing: "Ás í Fellum er forn bújörð, kirkjustaður og fyrrum prestssetur í Norður-Múlasýslu, við vestanvert Lagarfljót, um 13 km innan við Fellabæ. \nSaga staðarins nær aftur til söguöldar og er hans getið í Droplaugarsona sögu. Þar var kirkja að minnsta kosti um árið 1200 og hugsanlega allt frá upphafi kristni á Íslandi.\nÁs var prestssetur frá 1669 til 1884. Jörðin fór í eyði árið 1962, en Áskirkja stendur enn og er friðuð.\nGamli torfbærinn var glæsilegur fimm bursta bær, sem því miður hefur ekki varðveist.",
+    myndir: [
+      { src: "as-fellum-1.jpg", texti: "Torfbærinn Ás og Áskirkja" },
+    ],
+  },
+  {
+    id: "as-hrunamannahreppi",
+    nafn: "Ás",
+    stadsetning: "Hrunamannahreppi, Árnessýsla",
+    lat: 64.135186,
+    lng: -20.273996,
+    lysing: "Ás er gömul bújörð í Hrunamannahreppi í Árnessýslu, skammt frá Hruna og Flúðum. Jörðin var áður hjáleiga frá Hruna en varð síðar sjálfstæð bújörð. Í landi Áss er hin þekkta Hrunalaug, sem á sér langa sögu og tengist gömlum þvotta- og baðvenjum í sveitinni.\nÁss er getið í Jarðabók Árna Magnússonar og Páls Vídalíns árið 1709. Þá var Ás eina hjáleiga Hruna sem enn var í byggð. Ekki hefur tekist að staðfesta hvenær byggð hófst á jörðinni.\nTorfbærinn stóð um 100 metrum suðvestan við íbúðarhúsið á Ási sem byggt var 1977.",
+    myndir: [
+      { src: "Ás Hrunamannahreppi.jpg", texti: "Bæjarhús á Ási, óvíst hvenær mynd tekin" },
+    ],
+  },
 ]);
