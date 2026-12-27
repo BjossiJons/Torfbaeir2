@@ -90,7 +90,7 @@ window.BAEIR = (window.BAEIR || []).concat([
     lat: 64.270054,
     lng: -21.833348,
     lysing: "Ártún er gömul bújörð á norðanverðu Kjalarnesi, skammt frá Hvalfjarðargöngunum, við mynni Blikdals í vestanverðri Esju. Jörðin var lengst af kirkjujörð frá Saurbæ og talin fremur lítil og kostarýr. Ártúns er getið í Gíslamáldögum frá 1570 og síðar. Þar er jörðin nefnd ásamt Hjarðarnesi sem hjáleiga Saurbæjarkirkju.\nBúsetu í gamla torfbænum lauk árið 1955 og jörðin fór endanlega í eyði árið 1956. Tóftir bæjarins eru enn vel greinanlegar ofan við Vesturlandsveg.\nÁrtún kemur fyrir í að minnsta kosti fimm íslenskum kvikmyndum.  Fyrsta íslenska talmyndin Milli fjalls og fjöru frá 1949 var að hluta tekin þar, sem og Síðasti bærinn í dalnum.",
-    sida: "https://ferlir.is/artun-a-kjalarnesi/?utm_source=chatgpt.com",
+    sida: "https://ferlir.is/artun-a-kjalarnesi",
     myndir: [
       { src: "artun-kjalarnes-1.jpg", texti: "Ljósmynd af bænum frá 1954" },
       { src: "artun-kjalarnes-2.jpg", texti: "Nýlegri ljósmynd, ártal óvíst" },

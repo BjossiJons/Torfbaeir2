@@ -212,7 +212,9 @@ def check_farm(i, farm, seen_ids):
             err(f"{where}: hnitin ({lat}, {lng}) eru utan Íslands")
 
     sida = farm.get("sida")
-    if sida and not os.path.exists(os.path.join(ROOT, sida)):
+    # ytri vefslóðir eru leyfðar og ekki athugaðar
+    is_url = isinstance(sida, str) and sida.startswith(("http://", "https://"))
+    if sida and not is_url and not os.path.exists(os.path.join(ROOT, sida)):
         err(f"{where}: „sida“ vísar á skrá sem finnst ekki: {sida}")
 
     imgs = farm.get("myndir")

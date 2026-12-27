@@ -68,7 +68,7 @@ Fleiri myndir: bættu við línu `{ "src": "...", "texti": "..." }` með kommu �
 | `stadsetning` | nei | Frjáls texti um staðsetningu, t.d. `"Austurdalur í Skagafirði"` eða `"Mývatnssveit"`. Birtist undir nafninu og er hægt að leita að. Skrifaðu hvað sem hentar. |
 | `lat`, `lng` | já | Hnit (tölur, án gæsalappa). |
 | `lysing` | nei | Stuttur texti um bæinn sjálfan. Má sleppa. |
-| `sida` | nei | Slóð á ítarlegri síðu, t.d. `"Tomthus/T-Hali.html"`. Þá birtist hlekkurinn „Lesa meira“ í spjaldinu. |
+| `sida` | nei | Slóð á ítarlegri síðu, t.d. `"Tomthus/T-Hali.html"`, eða ytri vefslóð sem byrjar á `https://` (eða `http://`). Þá birtist hlekkurinn „Lesa meira“ í spjaldinu. |
 | `myndir` | já | Listi af myndum. Má vera tómur `[]` meðan myndir vantar. |
 | `src` | já | Skráarnafn myndar, t.d. `"keldur-1.jpg"`. Mappan ræðst af `id`. |
 | `texti` | já | Texti við myndina. Má vera tómur `""`. |
